@@ -1,5 +1,16 @@
 // This app's own events; AGENTS.md ("Analytics") shows how to add one.
-export const appEvents = {} satisfies Record<string, AppEvent>;
+export const appEvents = {
+  icon_generated: {
+    from: 'server',
+    about: 'A new icon was generated',
+    props: {} as { style: string; prompt_length: number },
+  },
+  icon_refined: {
+    from: 'server',
+    about: 'A refinement of an icon was finished',
+    props: {} as { style: string; prompt_length: number },
+  },
+} satisfies Record<string, AppEvent>;
 
 export type PropValue = string | number | boolean | null;
 export type Props = Record<string, PropValue>;

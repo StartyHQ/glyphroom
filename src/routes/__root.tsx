@@ -8,7 +8,7 @@ import {
 } from '@tanstack/react-router';
 import { useEffect, type ReactNode } from 'react';
 import { PrivacyBanner } from '@/components/privacy-choices';
-import { RouteProgress } from '@/components/route-progress';
+import { WorkbenchShell } from '@/components/studio/workbench-shell';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toast';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -40,8 +40,12 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'App' },
-      { name: 'description', content: 'A TanStack Start app.' },
+      { title: 'Glyphroom | Custom icon studio' },
+      {
+        name: 'description',
+        content:
+          'Design custom icons with AI across a broad mix of styles. Refine your designs and keep every version in your own icon library.',
+      },
       ...shareMeta(loaderData),
     ],
     links: [
@@ -100,8 +104,9 @@ function RootLayout() {
   return (
     <TooltipProvider>
       <Toaster>
-        <Outlet />
-        <RouteProgress />
+        <WorkbenchShell>
+          <Outlet />
+        </WorkbenchShell>
         <PrivacyBanner />
       </Toaster>
     </TooltipProvider>

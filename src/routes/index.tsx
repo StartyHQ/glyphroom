@@ -1,41 +1,47 @@
-import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
-import { Reveal } from '@/components/reveal';
-import { serverTimeQueryOptions } from '@/lib/server-time.functions';
+import { IconStudio } from '@/components/studio/icon-studio';
+import { Skeleton } from '@/components/ui/skeleton';
+import { iconsQueryOptions } from '@/lib/icons.functions';
+
+function id(value: unknown) {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value > 0
+    ? value
+    : undefined;
+}
 
 export const Route = createFileRoute('/')({
+  validateSearch: (search): { source?: number; reuse?: number } => ({
+    source: id(search.source),
+    reuse: id(search.reuse),
+  }),
   loader: ({ context }) =>
-    context.queryClient.query({
-      ...serverTimeQueryOptions,
-      staleTime: (query) => (query.state.isInvalidated ? 0 : 'static'),
-    }),
+    context.viewer
+      ? context.queryClient.query({
+          ...iconsQueryOptions,
+          staleTime: (query) => (query.state.isInvalidated ? 0 : 'static'),
+        })
+      : null,
+  pendingComponent: () => (
+    <main className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8">
+      <Skeleton className="mb-5 h-9 w-40" />
+      <div className="grid items-start gap-6 md:grid-cols-[320px_minmax(0,1fr)]">
+        <Skeleton className="h-96" />
+        <Skeleton className="h-96" />
+      </div>
+    </main>
+  ),
   component: Home,
 });
 
 function Home() {
-  const { data } = useSuspenseQuery(serverTimeQueryOptions);
-
+  const { viewer } = Route.useRouteContext();
+  const { source, reuse } = Route.useSearch();
   return (
-    <div className="flex min-h-svh flex-col">
-      <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 pb-16 text-center">
-        <Reveal>
-          <h1 className="text-4xl font-semibold tracking-tight text-balance">
-            Your app starts here
-          </h1>
-        </Reveal>
-        <Reveal delay={120}>
-          <p className="max-w-md text-balance text-muted-foreground">
-            Edit{' '}
-            <code className="font-mono text-foreground">
-              src/routes/index.tsx
-            </code>{' '}
-            to replace this page.
-          </p>
-        </Reveal>
-        <p className="text-sm text-muted-foreground">
-          Server time: {data.time.slice(11, 19)} UTC
-        </p>
-      </main>
-    </div>
+    <IconStudio
+      key={`${source ?? 0}:${reuse ?? 0}`}
+      signedIn={!!viewer}
+      sourceId={source}
+      reuseId={reuse}
+    />
   );
 }

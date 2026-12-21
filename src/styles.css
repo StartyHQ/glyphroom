@@ -1,7 +1,10 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: Ribbon (deal 2/3, seed custom-icon-designer-help-10b9·f4a26b62·2026-12-21·r0) · ribbon: two-in-the-morning · nav: compact workbench tabs · signature: six icon materials at equal scale · v2.0.0 */
+/* Hallmark · pre-emit critique: weakest mobile density, addressed by stacking the brief and a two-column icon gallery. */
 @import 'tailwindcss' source('.');
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-@import '@fontsource-variable/google-sans-flex';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/figtree';
 @import 'streamdown/styles.css';
 @source '../node_modules/streamdown/dist/*.js';
 
@@ -15,7 +18,8 @@
  * what it styles (AGENTS.md, "Design system").
  */
 @theme inline {
-  --font-heading: var(--font-sans);
+  --font-heading:
+    'Instrument Sans Variable', sans-serif; /* Studio headings and wordmark */
   --font-display: var(--font-heading);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -55,47 +59,58 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --font-sans: 'Google Sans Flex Variable', sans-serif;
+  --font-sans:
+    'Figtree Variable', sans-serif; /* Studio controls and body text */
+  --text-studio-title: clamp(
+    1.85rem,
+    3.2vw,
+    2.5rem
+  ); /* Workbench page titles */
+  --text-poster-title: clamp(
+    2.5rem,
+    4.5vw,
+    4rem
+  ); /* Account poster form heading */
   --animate-reveal: reveal var(--reveal-duration) var(--ease-reveal) both; /* How a section arrives as its page opens */
   --animate-change: change var(--change-duration) var(--ease-reveal) both; /* How a part arrives after a click */
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.168 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.168 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.168 0 0);
-  --primary: oklch(0.168 0 0);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.976 0 0);
-  --secondary-foreground: oklch(0.168 0 0);
-  --muted: oklch(0.976 0 0);
-  --muted-foreground: oklch(0.168 0 0 / 60%);
-  --accent: oklch(0.946 0 0);
-  --accent-foreground: oklch(0.168 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.946 0 0);
-  --input: oklch(0.907 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.75rem;
-  --button-radius: 9999px; /* Corners of buttons: 9999px for pills, or a step of --radius */
-  --sidebar: oklch(0.976 0 0);
-  --sidebar-foreground: oklch(0.168 0 0);
-  --sidebar-primary: oklch(0.168 0 0);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(1 0 0);
-  --sidebar-accent-foreground: oklch(0.168 0 0);
-  --sidebar-border: oklch(0.946 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --reveal-duration: 0.7s; /* How long a section takes to arrive */
-  --reveal-distance: 1rem; /* How far a section rises as it arrives */
+  --background: oklch(0.155 0.022 258);
+  --foreground: oklch(0.935 0.012 85);
+  --card: oklch(0.202 0.023 258);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.242 0.026 258);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.84 0.092 70);
+  --primary-foreground: oklch(0.2 0.03 62);
+  --secondary: oklch(0.275 0.028 255);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.24 0.024 255);
+  --muted-foreground: oklch(0.745 0.021 255);
+  --accent: oklch(0.3 0.031 255);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.755 0.16 24);
+  --border: oklch(0.292 0.028 255);
+  --input: oklch(0.348 0.03 255);
+  --ring: var(--primary);
+  --chart-1: oklch(0.84 0.092 70);
+  --chart-2: oklch(0.74 0.09 70);
+  --chart-3: oklch(0.65 0.085 70);
+  --chart-4: oklch(0.56 0.08 70);
+  --chart-5: oklch(0.45 0.07 70);
+  --radius: 0.625rem;
+  --button-radius: var(--radius); /* Corners of workbench buttons */
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --reveal-duration: 0.46s; /* How long a section takes to arrive */
+  --reveal-distance: 0.5rem; /* How far a section rises as it arrives */
   --ease-reveal: cubic-bezier(
     0.22,
     1,
@@ -103,10 +118,10 @@
     1
   ); /* The easing of arrivals: fast, then settling */
   --change-duration: 0.2s; /* How fast the app answers a click: page changes, steps, new rows */
-  --open-duration: 0.26s; /* How long a dialog, menu or side panel takes to open */
-  --ease-open: cubic-bezier(0.22, 1, 0.36, 1); /* The easing of openings */
-  --open-scale: 0.98; /* The size an opening starts from: 1 for none */
-  --open-shift: 0.75rem; /* How far a dialog rises as it opens */
+  --open-duration: 0.34s; /* How long a dialog, menu or side panel takes to open */
+  --ease-open: cubic-bezier(0.16, 1, 0.3, 1); /* The easing of openings */
+  --open-scale: 0.8; /* The size an opening starts from: 1 for none */
+  --open-shift: 0rem; /* How far a dialog rises as it opens */
   --open-blur: 0px; /* How soft an opening starts: 0px for sharp */
 }
 
@@ -289,6 +304,28 @@
 }
 
 @layer base {
+  body {
+    overflow-x: clip;
+  }
+  html {
+    overflow-x: clip;
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    scrollbar-color: var(--input) var(--background);
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  :where(a, button, input, textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  h1 {
+    min-width: 0;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
   * {
     @apply border-border outline-ring/50;
   }
