@@ -14,7 +14,6 @@ import { Route as ConnectedRouteImport } from './routes/connected';
 import { Route as LibraryRouteImport } from './routes/library';
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt';
 import { Route as SignInRouteImport } from './routes/sign-in';
-import { Route as SignUpRouteImport } from './routes/sign-up';
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml';
 import { Route as ApiARouteImport } from './routes/api/a';
 import { Route as ApiAgentChatRouteImport } from './routes/api/agent-chat';
@@ -47,11 +46,6 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
 const SignInRoute = SignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
-  getParentRoute: () => rootRouteImport,
-} as any);
-const SignUpRoute = SignUpRouteImport.update({
-  id: '/sign-up',
-  path: '/sign-up',
   getParentRoute: () => rootRouteImport,
 } as any);
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -101,7 +95,6 @@ export interface FileRoutesByFullPath {
   '/library': typeof LibraryRoute;
   '/robots.txt': typeof RobotsDottxtRoute;
   '/sign-in': typeof SignInRoute;
-  '/sign-up': typeof SignUpRoute;
   '/sitemap.xml': typeof SitemapDotxmlRoute;
   '/api/a': typeof ApiARoute;
   '/api/agent-chat': typeof ApiAgentChatRoute;
@@ -117,7 +110,6 @@ export interface FileRoutesByTo {
   '/library': typeof LibraryRoute;
   '/robots.txt': typeof RobotsDottxtRoute;
   '/sign-in': typeof SignInRoute;
-  '/sign-up': typeof SignUpRoute;
   '/sitemap.xml': typeof SitemapDotxmlRoute;
   '/api/a': typeof ApiARoute;
   '/api/agent-chat': typeof ApiAgentChatRoute;
@@ -134,7 +126,6 @@ export interface FileRoutesById {
   '/library': typeof LibraryRoute;
   '/robots.txt': typeof RobotsDottxtRoute;
   '/sign-in': typeof SignInRoute;
-  '/sign-up': typeof SignUpRoute;
   '/sitemap.xml': typeof SitemapDotxmlRoute;
   '/api/a': typeof ApiARoute;
   '/api/agent-chat': typeof ApiAgentChatRoute;
@@ -152,7 +143,6 @@ export interface FileRouteTypes {
     | '/library'
     | '/robots.txt'
     | '/sign-in'
-    | '/sign-up'
     | '/sitemap.xml'
     | '/api/a'
     | '/api/agent-chat'
@@ -168,7 +158,6 @@ export interface FileRouteTypes {
     | '/library'
     | '/robots.txt'
     | '/sign-in'
-    | '/sign-up'
     | '/sitemap.xml'
     | '/api/a'
     | '/api/agent-chat'
@@ -184,7 +173,6 @@ export interface FileRouteTypes {
     | '/library'
     | '/robots.txt'
     | '/sign-in'
-    | '/sign-up'
     | '/sitemap.xml'
     | '/api/a'
     | '/api/agent-chat'
@@ -201,7 +189,6 @@ export interface RootRouteChildren {
   LibraryRoute: typeof LibraryRoute;
   RobotsDottxtRoute: typeof RobotsDottxtRoute;
   SignInRoute: typeof SignInRoute;
-  SignUpRoute: typeof SignUpRoute;
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute;
   ApiARoute: typeof ApiARoute;
   ApiAgentChatRoute: typeof ApiAgentChatRoute;
@@ -247,13 +234,6 @@ declare module '@tanstack/react-router' {
       path: '/sign-in';
       fullPath: '/sign-in';
       preLoaderRoute: typeof SignInRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    '/sign-up': {
-      id: '/sign-up';
-      path: '/sign-up';
-      fullPath: '/sign-up';
-      preLoaderRoute: typeof SignUpRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/sitemap.xml': {
@@ -321,7 +301,6 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryRoute: LibraryRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SignInRoute: SignInRoute,
-  SignUpRoute: SignUpRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiARoute: ApiARoute,
   ApiAgentChatRoute: ApiAgentChatRoute,

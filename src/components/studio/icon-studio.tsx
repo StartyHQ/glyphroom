@@ -565,10 +565,12 @@ function Workbench({
         <DialogContent className="max-h-[90svh] overflow-y-auto">
           <DialogTitle className="sr-only">Sign in to Glyphroom</DialogTitle>
           <DialogDescription className="sr-only">
-            An account lets you generate icons and keep your versions.
+            Sign in with your existing account to generate icons and keep your
+            versions.
           </DialogDescription>
           <AuthFlow
             inDialog
+            signInOnly
             next="/"
             entry="full"
             google="first"

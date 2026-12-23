@@ -2,19 +2,13 @@ import { Link } from '@tanstack/react-router';
 import { AuthFlow } from '@/components/auth-flow';
 import { Reveal } from '@/components/reveal';
 
-export function AuthPoster({
-  start,
-  next,
-}: {
-  start: 'sign-in' | 'sign-up';
-  next?: string;
-}) {
+export function AuthPoster({ next }: { next?: string }) {
   return (
     <main className="grid flex-1 items-stretch md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="row-start-2 flex items-center justify-center px-6 py-9 md:row-start-1 md:px-10">
         <Reveal className="w-full max-w-md">
           <AuthFlow
-            start={start}
+            signInOnly
             next={next}
             entry="full"
             google="first"

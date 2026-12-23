@@ -12,7 +12,7 @@ import {
 } from '@tanstack/react-start/server';
 
 import { env } from '@/env';
-import { ownCookies } from '@/lib/auth-core';
+import { allowsExistingAccountAuth, ownCookies } from '@/lib/auth-core';
 import { SignedOutError } from '@/lib/public-error';
 
 // The preview runs inside our editor's iframe, on another site than the editor.
@@ -37,6 +37,15 @@ function settings() {
 }
 
 export async function authProxy(request: Request, path: string) {
+  if (!allowsExistingAccountAuth(request, path)) {
+    return Response.json(
+      {
+        code: 'REGISTRATION_CLOSED',
+        message: 'Glyphroom is not accepting new accounts.',
+      },
+      { status: 403 }
+    );
+  }
   return withOwnCookies(
     await handleAuthProxyRequest({ request, path, ...settings() })
   );

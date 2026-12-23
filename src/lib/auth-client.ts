@@ -27,6 +27,7 @@ const BY_CODE: Record<string, string> = {
   invalid_email: 'Enter a valid email address.',
   user_not_found: 'No account uses this email.',
   session_expired: 'You were signed out. Sign in again.',
+  registration_closed: 'Glyphroom is not accepting new accounts.',
   email_not_confirmed: UNCONFIRMED,
   email_not_verified: UNCONFIRMED,
   over_request_rate_limit: TOO_MANY,

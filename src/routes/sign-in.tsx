@@ -19,5 +19,5 @@ export const Route = createFileRoute('/sign-in')({
 });
 
 function SignIn() {
-  return <AuthPoster start="sign-in" next={Route.useSearch().next} />;
+  return <AuthPoster next={Route.useSearch().next} />;
 }

@@ -39,14 +39,14 @@ type Step = 'sign-in' | 'sign-up' | 'code' | 'forgot' | 'reset';
 type Busy = 'google' | 'form' | 'resend' | null;
 const RESEND_S = 30;
 
-// Sign-up, sign-in, "Continue with Google", the emailed 6-digit code and "Forgot password?", complete: the sign-in page is
-// <AuthFlow start="sign-in" next="/dashboard" /> (and the sign-up page start="sign-up"). It always asks
+// Sign-up, sign-in, Google, email confirmation and password recovery share this form. It always asks
 // for the code before anyone gets in, with a box to type it and "Send a new code", switches between
 // its screens itself, and tells the app who's signed in (useSignInChange). Style the page around it.
 // The marketing box (<MarketingConsent />) stands before the first button that signs someone up,
 // Google's too, and the choice goes with the sign-up: across Google's redirect as well.
 export function AuthFlow({
   start = 'sign-in',
+  signInOnly = false,
   next = '/',
   title,
   signUpTitle,
@@ -61,6 +61,8 @@ export function AuthFlow({
   inDialog = false,
 }: {
   start?: 'sign-in' | 'sign-up';
+  // A closed-registration app uses email sign-in and account recovery only.
+  signInOnly?: boolean;
   // Only the app's own paths are followed, so a `?next=` from the address can go straight in.
   next?: string;
   title?: string;
@@ -80,8 +82,10 @@ export function AuthFlow({
 }) {
   const signInChange = useSignInChange();
   const to = ownPath(next);
-  const [step, setStep] = useState<Step>(start);
-  const [fromSignUp, setFromSignUp] = useState(start === 'sign-up');
+  const [step, setStep] = useState<Step>(signInOnly ? 'sign-in' : start);
+  const [fromSignUp, setFromSignUp] = useState(
+    !signInOnly && start === 'sign-up'
+  );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -120,6 +124,7 @@ export function AuthFlow({
   }, [wait]);
 
   const go = (to: Step, message: string | null = null) => {
+    if (signInOnly && to === 'sign-up') return;
     setStep(to);
     setError(null);
     setNotice(message);
@@ -238,12 +243,13 @@ export function AuthFlow({
       <span className="h-px flex-1 bg-border" />
     </div>
   );
-  const googleBlock = signingIn ? (
-    <div className="flex flex-col gap-4">
-      {google === 'first' ? googleButton : divider}
-      {google === 'first' ? divider : googleButton}
-    </div>
-  ) : null;
+  const googleBlock =
+    signingIn && !signInOnly ? (
+      <div className="flex flex-col gap-4">
+        {google === 'first' ? googleButton : divider}
+        {google === 'first' ? divider : googleButton}
+      </div>
+    ) : null;
   // Before the first button that signs someone up: Google's when it comes first, else the form's.
   // After a sign-in that asked for a code (an account never confirmed), that code is its sign-up:
   // the box stands above Confirm there.
@@ -283,7 +289,7 @@ export function AuthFlow({
         if (pending) return;
         if (asking) setEmailOnly(false);
         else if (step === 'sign-in') void signIn();
-        else if (step === 'sign-up') void signUp();
+        else if (step === 'sign-up' && !signInOnly) void signUp();
         else if (step === 'code') void confirm();
         else if (step === 'forgot') void forgot();
         else void reset();
@@ -301,6 +307,12 @@ export function AuthFlow({
         {step === 'code' ? (
           <p className="text-sm text-muted-foreground">
             Enter the 6-digit code we sent to <strong>{email.trim()}</strong>.
+          </p>
+        ) : null}
+        {step === 'forgot' && signInOnly ? (
+          <p className="text-sm text-muted-foreground">
+            If you used Google to sign in, enter the same email to set a
+            password for your existing account.
           </p>
         ) : null}
         {notice ? (
@@ -470,7 +482,10 @@ export function AuthFlow({
             </Button>
           </div>
         ) : null}
-        {signingIn ? (
+        {signingIn && signInOnly && aside ? (
+          <div className="text-sm">{aside}</div>
+        ) : null}
+        {signingIn && !signInOnly ? (
           <p
             className={cn(
               'text-sm text-muted-foreground',
