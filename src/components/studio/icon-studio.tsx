@@ -477,7 +477,7 @@ function Workbench({
                     id="examples-heading"
                     className="font-heading text-xl font-medium tracking-tight"
                   >
-                    Style gallery
+                    Style Gallery
                   </h2>
                   <p className="mt-1 text-sm text-muted-foreground">
                     Pick an example to start with its brief.
