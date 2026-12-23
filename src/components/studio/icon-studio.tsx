@@ -242,7 +242,7 @@ function Workbench({
     <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-7 pb-9 sm:px-8 sm:pt-9">
       <Reveal>
         <h1 className="mb-6 font-heading text-studio-title leading-tight font-medium tracking-tight">
-          Icon studio
+          Icon Workshop
         </h1>
         <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[290px_minmax(0,1fr)] lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-7">
           <StudioPanel
